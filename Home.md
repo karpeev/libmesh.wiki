@@ -1,3 +1,5 @@
+![libMesh](http://libmesh.sourceforge.net/images/libmesh_mesh_layer_03.png)
+
 The <code>libMesh</code> library provides a framework for the
 numerical simulation of partial differential equations using arbitrary
 unstructured discretizations on serial and parallel platforms. A major
