@@ -17,6 +17,22 @@ export MPICXX_CXX=icpc
 export MPIF90_F90=ifort
 </code></pre>
 
+### Getting PETSc
+Download and build PETSc:
+<pre><code>$ cd /nobackup/$USER
+$ mkdir -p codes/petsc
+$ cd codes/petsc
+$ wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.3-p5.tar.gz
+$ tar zxvf petsc-3.3-p5.tar.gz
+$ mv petsc-3.3-p5 3.3-p5
+$ cd 3.3-p5
+$ export PETSC_DIR=`pwd`
+$ export PETSC_ARCH=icc-12.1.4-mpt-2.06rp16
+$ echo $PETSC_DIR
+$ echo $PETSC_ARCH
+</code></pre>
+
+
 
 ### Getting libMesh
 Check out libMesh from GitHub:
