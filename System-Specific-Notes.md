@@ -46,6 +46,10 @@ $ cd libmesh
 </code></pre>
 
 ### configure libMesh
-Configure libMesh for this platform, building only development and optimized flavors.
-<pre><code>$ ./configure --prefix=$HOME/codes/install --with-methods="devel opt"
+Configure libMesh for this platform.  Make sure that your PETSC_DIR and PETSC_ARCH environment variables are set from the step above.  Note that here we pass optional arguments to configure to help it find Intel's Threading Building Blocks, which are not required to build libMesh but worth having since they are available.
+<pre><code>$ ./configure --prefix=/nobackup/$USER/codes/install \
+             --with-tbb=/nasa/intel/Compiler/2012.0.032/tbb \
+             --with-tbb-lib=/nasa/intel/Compiler/2012.0.032/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21
+$ make -j 6
+$ make install
 </code></pre>
