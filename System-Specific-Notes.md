@@ -7,10 +7,9 @@ I run `bash` and the important bits of my ~/.profile  are
 <pre><code>module purge
 module load git/1.7.7.4
 module load comp-intel/2012.0.032
-module load math/intel_mkl_64_10.0.011
 module load mpi-sgi/mpt.2.06rp16
-module load petsc/3.1-p7/intel/mpt
 module load boost
+module load svn/1.6.11
 
 # tell MPT about our preferred compilers
 export MPICC_CC=icc
@@ -18,9 +17,16 @@ export MPICXX_CXX=icpc
 export MPIF90_F90=ifort
 </code></pre>
 
+
 ### Getting libMesh
 Check out libMesh from GitHub:
-<pre><code>$ mkdir ~/codes
-$ cd ~/codes
+<pre><code>$ cd /nobackup/$USER
+$ mkdir codes
+$ cd codes
 $ git clone https://github.com/libMesh/libmesh.git
 $ cd libmesh
+
+### configure libMesh
+Configure libMesh for this platform, building only development and optimized flavors.
+<pre><code>$ ./configure --prefix=$HOME/codes/install --with-methods="devel opt"
+</code></pre>
