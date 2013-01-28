@@ -25,6 +25,7 @@ $ mkdir codes
 $ cd codes
 $ git clone https://github.com/libMesh/libmesh.git
 $ cd libmesh
+</code></pre>
 
 ### configure libMesh
 Configure libMesh for this platform, building only development and optimized flavors.
