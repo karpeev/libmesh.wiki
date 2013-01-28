@@ -34,3 +34,6 @@ and <a href="http://augustine.mit.edu">MIT</a>.
 The <code>libMesh</code> <a href="http://libmesh.sf.net/developers.php">developers</a> welcome contributions
 in the form of patches and bug reports (preferably with a minimal test case that reliably reproduces the error)
 to the official <a href="http://sourceforge.net/mail/?group_id=71130">mailing lists</a>.
+
+# Useful Links
+[Specific Configuration Instructions](https://github.com/libMesh/libmesh/wiki/System-Specific-Notes)
