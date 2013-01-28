@@ -30,6 +30,8 @@ $ export PETSC_DIR=`pwd`
 $ export PETSC_ARCH=icc-12.1.4-mpt-2.06rp16
 $ echo $PETSC_DIR
 $ echo $PETSC_ARCH
+$ ./configure --with-cxx=`which mpicxx` --with-cc=`which mpicc` --with-fc=`which mpif90` --with-shared-libraries --with-debugging=0 --with-blas-lapack-lib="-L/nasa/intel/Compiler/2012.0.032/mkl/lib/intel64 -Wl,-rpath,/nasa/intel/Compiler/2012.0.032/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core" --download-hypre=yes --with-openmp=1
+$  make PETSC_DIR=/nobackup/bkirk/codes/petsc/3.3-p5 PETSC_ARCH=icc-12.1.4-mpt-2.06rp16 all
 </code></pre>
 
 
@@ -37,7 +39,7 @@ $ echo $PETSC_ARCH
 ### Getting libMesh
 Check out libMesh from GitHub:
 <pre><code>$ cd /nobackup/$USER
-$ mkdir codes
+$ mkdir -p codes
 $ cd codes
 $ git clone https://github.com/libMesh/libmesh.git
 $ cd libmesh
