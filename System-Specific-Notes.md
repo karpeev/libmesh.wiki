@@ -58,7 +58,7 @@ make -j 6
 make install
 ```
 
-## `redwood2.arc.nasa.gov`
+## `redwood-2.arc.nasa.gov`
 ### Preliminaries, environment, & modules
 Use the intel-12.1 compiler with openmpi-1.4.4:
 
@@ -79,6 +79,7 @@ export PETSC_ARCH=icc-12.1-openmpi-1.4
             --with-shared-libraries --with-debugging=0 \
             --with-blas-lapack-lib="-L/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/mkl/lib/intel64 -Wl,-rpath,/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core" \
             --download-hypre=yes --with-openmp=1
+make PETSC_DIR=/home/gepalmer/DPLR_CHAR/PETSC/petsc-3.3-p5 PETSC_ARCH=icc-12.1-openmpi-1.4 all
 ```
 
 ### configure libMesh
