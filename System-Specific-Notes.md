@@ -57,3 +57,36 @@ Configure libMesh for this platform.  Make sure that your PETSC_DIR and PETSC_AR
 make -j 6
 make install
 ```
+
+## `redwood2.arc.nasa.gov`
+### Preliminaries, environment, & modules
+Use the intel-12.1 compiler with openmpi-1.4.4:
+
+```bash
+module load compilers/intel/intel-12
+module load mpi/openmpi-1.4.4-intel64
+```
+
+### Getting PETSc
+Download and build PETSc:
+```bash
+wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.3-p5.tar.gz
+tar zxvf petsc-3.3-p5.tar.gz
+cd petsc-3.3-p5
+export PETSC_DIR=`pwd`
+export PETSC_ARCH=icc-12.1-openmpi-1.4
+./configure --with-cxx=`which mpicxx` --with-cc=`which mpicc` --with-fc=`which mpif90` \
+            --with-shared-libraries --with-debugging=0 \
+            --with-blas-lapack-lib="-L/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/mkl/lib/intel64 -Wl,-rpath,/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core" \
+            --download-hypre=yes --with-openmp=1
+```
+
+### configure libMesh
+Configure libMesh for this platform.  Make sure that your PETSC_DIR and PETSC_ARCH environment variables are set from the step above.  Note that here we pass optional arguments to configure to help it find Intel's Threading Building Blocks, which are not required to build libMesh but worth having since they are available.
+```bash
+./configure --prefix=`pwd`/install \
+            --with-tbb=/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/tbb \
+            --with-tbb-lib=/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21
+make -j 8
+make install
+```
