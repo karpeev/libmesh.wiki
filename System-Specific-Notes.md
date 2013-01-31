@@ -90,4 +90,7 @@ Configure libMesh for this platform.  Make sure that your PETSC_DIR and PETSC_AR
             --with-tbb-lib=/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21
 make -j 8
 make install
+# this next line should probably be in the intel compiler module file!!
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21 
+make -j 8 check LIBMESH_RUN="mpirun -np 2" METHODS="opt"
 ```
