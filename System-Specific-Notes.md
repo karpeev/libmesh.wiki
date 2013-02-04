@@ -94,3 +94,29 @@ make install
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/share/apps/Intel/composer_xe_2011_sp1.7.256/composer_xe_2011_sp1.7.256/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21 
 make -j 8 check LIBMESH_RUN="mpirun -np 2" METHODS="opt"
 ```
+
+## `stampede.tacc.utexas.edu`
+### Preliminaries, environment, & modules
+
+My modules:
+
+```bash
+login1$ module list
+Currently Loaded Modules:
+  1) TACC          3) Linux      5) cluster-paths       7) mvapich2/1.9a2    9)  trilinos/10.12.2    11) git/1.8.1.1    13) petsc/3.3
+  2) TACC-paths    4) cluster    6) intel/13.0.1.117    8) mkl/11.0          10) boost/1.51.0        12) slepc/3.3
+```
+### Getting libMesh
+Check out libMesh from GitHub:
+```bash
+mkdir -p $WORK/codes
+cd $WORK/codes
+git clone https://github.com/libMesh/libmesh.git
+cd libmesh
+mkdir -p build && cd build
+../configure --prefix=$WORK/codes/install \
+             --with-boost=$TACC_BOOST_DIR \
+             --with-trilinos=$TACC_TRILINOS_DIR \
+             --with-tbb=/opt/apps/intel/13/composer_xe_2013.1.117/tbb \
+             --with-tbb-lib=/opt/apps/intel/13/composer_xe_2013.1.117/tbb/lib/intel64
+```
