@@ -1,6 +1,6 @@
 ### Navigation
 
 - [[Home | Home]]
-- [[Presentations & Publications|documents/List]]
+- [[Presentations & Publications|Documents-List]]
 - [[Specific Configurations|System-Specific-Notes]]
 
