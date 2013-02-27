@@ -1,5 +1,5 @@
 ### Navigation
 
 - [[Home | Home]]
-- [[Specific Configuration Instructions|System-Specific-Notes]]
+- [[Specific Configurations|System-Specific-Notes]]
 
