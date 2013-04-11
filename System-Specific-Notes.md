@@ -123,4 +123,15 @@ mkdir -p build && cd build
   --with-tbb-lib=/opt/apps/intel/13/composer_xe_2013.2.146/tbb/lib/intel64 \
   --with-hdf5=$TACC_HDF5_DIR \
   METHODS="devel opt"
+make -j 6 && rm -rf $WORK/codes/install && make install
+cd $WORK/codes/install/examples/introduction/ex4
+make
+```
+Now, test the code:
+
+```bash
+srun -A nasa-cap -p development -t 01:00:00 -n16 --pty /bin/bash -l
+export LD_LIBRARY_PATH=$TACC_TRILINOS_LIB:$LD_LIBRARY_PATH 
+ibrun example-opt -d 3 -n 50
+ibrun example-opt -d 3 -n 50 --use-trilinos
 ```
