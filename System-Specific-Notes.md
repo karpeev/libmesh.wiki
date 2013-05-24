@@ -135,3 +135,58 @@ export LD_LIBRARY_PATH=$TACC_TRILINOS_LIB:$LD_LIBRARY_PATH
 ibrun example-opt -d 3 -n 50
 ibrun example-opt -d 3 -n 50 --use-trilinos
 ```
+
+
+## `plx.cineca.it`
+### Preliminaries, environment, & modules
+I run `bash` and the important bits of my ~/.profile  are
+
+```bash
+
+
+```
+
+### Getting PETSc
+Download and build PETSc:
+```bash
+cd /nobackup/$USER
+mkdir -p codes/petsc
+cd codes/petsc
+
+wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-lite-3.3-p7.tar.gz
+tar zxf petsc-lite-3.3-p7.tar.gz 
+mv petsc-3.3-p7 3.3-p7
+cd 3.3-p7
+export PETSC_DIR=`pwd`
+export PETSC_ARCH=intel-11.1-openmpi-1.4
+./configure --with-cxx="`which mpicxx` -openmp" --with-cc="`which mpicc` -openmp" --with-fc="`which mpif90` -openmp" \
+            --with-shared-libraries --with-debugging=0 \
+            --with-blas-lapack-lib="-L$INTEL_HOME/mkl/lib/em64t -Wl,-rpath,$INTEL_HOME/mkl/lib/em64t -lmkl_intel_lp64 -lmkl_sequential -lmkl_core" \
+            --download-hypre=yes --with-openmp=1
+make PETSC_DIR=/plx/usera06trn/a06trn26/codes/petsc/3.3-p7 PETSC_ARCH=intel-11.1-openmpi-1.4 all
+```
+
+
+### Getting Trilinos
+```bash
+cmake -DCMAKE_BUILD_TYPE:STRING=RELEASE \
+      -DTPL_ENABLE_MKL:BOOL=ON -DMKL_INCLUDE_DIRS:PATH="$INTEL_HOME/mkl/include" \
+      -DMKL_LIBRARY_DIRS:PATH="$INTEL_HOME/mkl/lib/em64t" -DBLAS_LIBRARY_DIRS:PATH="$INTEL_HOME/mkl/lib/em64t" \
+      -DBLAS_LIBRARY_NAMES:STRING="mkl_intel_lp64;mkl_sequential;mkl_core" \
+      -DLAPACK_LIBRARY_DIRS:PATH="$INTEL_HOME/mkl/lib/em64t" \
+      -DLAPACK_LIBRARY_NAMES:STRING="mkl_intel_lp64;mkl_sequential;mkl_core" \
+      -DTrilinos_ENABLE_OpenMP:BOOL=ON -DTrilinos_ENABLE_TESTS:BOOL=ON -DTrilinos_ENABLE_Tpetra=ON \
+      -DTrilinos_ENABLE_Epetra=ON -DTrilinos_ENABLE_NOX=ON -DTrilinos_ENABLE_AztecOO=ON \
+      -DTrilinos_ENABLE_ML=ON -DTrilinos_ENABLE_ALL_OPTIONAL_PACKAGES:BOOL=ON \
+      -DTrilinos_ENABLE_TESTS:BOOL=ON -DTPL_ENABLE_MPI:BOOL=ON -DMPI_BASE_DIR:PATH=$OMPI_HOME \
+      -DMPI_BIN_DIR:PATH=$OMPI_HOME/bin -DBUILD_SHARED_LIBS:BOOL=ON \
+      -DMPI_EXEC:FILEPATH="$OMPI_HOME/bin/mpiexec"  -DCMAKE_C_COMPILER:FILEPATH="$OMPI_HOME/bin/mpicc" \
+      -DCMAKE_CXX_COMPILER:FILEPATH="$OMPI_HOME/bin/mpicxx" \
+      -DCMAKE_Fortran_COMPILER:FILEPATH="$OMPI_HOME/bin/mpif90" \
+      -DCMAKE_INSTALL_PREFIX:PATH=$TRILINOS_DIR ${TRILINOS_HOME}
+```
+
+### libMesh
+```bash
+../configure --prefix=$CODES/install --with-tbb=$TBB_DIR --with-tbb-lib=$TBB_DIR/lib/intel64
+```
