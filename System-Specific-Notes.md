@@ -139,11 +139,48 @@ ibrun example-opt -d 3 -n 50 --use-trilinos
 
 ## `plx.cineca.it`
 ### Preliminaries, environment, & modules
-I run `bash` and the important bits of my ~/.profile  are
+I run `bash` and the important bits of my ~/.bash_profile  are
 
 ```bash
+# .bash_profile
 
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+	. ~/.bashrc
+fi
 
+# User specific environment and startup programs
+
+PATH=$PATH:$HOME/bin
+
+# load preferred modules
+module load intel/11.1--binary
+module load openmpi/1.4.2--intel--11.1--binary
+module load cmake/2.8.8 valgrind
+
+unset CXX CC FC F77 F90
+
+export ARCH_ID_STRING=intel-11.1-openmpi-1.4
+
+export CODES=$HOME/codes
+export PETSC_DIR=$CODES/petsc/3.4.0
+export PETSC_ARCH=$ARCH_ID_STRING
+export TRILINOS_DIR=$CODES/trilinos/11.2.2/$ARCH_ID_STRING
+export TBB_DIR=$INTEL_HOME/tbb
+
+#export LD_LIBRARY_PATH=$TBB_DIR/lib/intel64:$LD_LIBRARY_PATH
+
+PATH=$CODES/libmesh/contrib/autotools/bin:$PATH
+
+export PATH
+
+# aliases
+alias make='make -s --no-print-directory'
+alias ls='ls --color'
+
+# Matlab-style history
+bind '"\e[A"':history-search-backward
+bind '"\e[B"':history-search-forward
 ```
 
 ### Getting PETSc
@@ -188,5 +225,7 @@ cmake -DCMAKE_BUILD_TYPE:STRING=RELEASE \
 
 ### libMesh
 ```bash
-../configure --prefix=$CODES/install --with-tbb=$TBB_DIR --with-tbb-lib=$TBB_DIR/lib/intel64
+./configure --prefix=$CODES/install \
+            --with-tbb=$TBB_DIR \
+            --with-tbb-lib="$TBB_DIR/lib/intel64 -Wl,-rpath,$TBB_DIR/lib/intel64"
 ```
