@@ -168,8 +168,6 @@ export PETSC_ARCH=$ARCH_ID_STRING
 export TRILINOS_DIR=$CODES/trilinos/11.2.2/$ARCH_ID_STRING
 export TBB_DIR=$INTEL_HOME/tbb
 
-#export LD_LIBRARY_PATH=$TBB_DIR/lib/intel64:$LD_LIBRARY_PATH
-
 PATH=$CODES/libmesh/contrib/autotools/bin:$PATH
 
 export PATH
