@@ -229,3 +229,59 @@ cmake -DCMAKE_BUILD_TYPE:STRING=RELEASE \
             --with-tbb=$TBB_DIR \
             --with-tbb-lib="$TBB_DIR/lib/intel64 -Wl,-rpath,$TBB_DIR/lib/intel64"
 ```
+
+
+
+## `anselm.it4i.cz`
+### Preliminaries, environment, & modules
+I run `bash` and the important bits of my ~/.bash_profile  are
+
+```bash
+# .bash_profile
+
+```
+
+### Getting PETSc
+Download and build PETSc:
+```bash
+mkdir -p $HOME/codes/petsc && cd $HOME/codes/petsc
+export BUILD_CLASS=anselm_intel-13.3
+export PETSC_DIR=`pwd`
+export PETSC_ARCH=$BUILD_CLASS
+./configure --with-cxx="`which mpicxx`" --with-cc="`which mpicc`" --with-fc="`which mpif90`" \
+            --with-shared-libraries --with-debugging=0 \
+            --with-blas-lapack-lib="-L$INTEL_PATH/mkl/lib/intel64 -Wl,-rpath,$INTEL_PATH/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core" \
+            --download-hypre=yes --with-openmp=1
+make PETSC_DIR=/home_nfs/bkirk/codes/petsc/petsc-3.4.0 PETSC_ARCH=anselm_intel-13.3 all
+make PETSC_DIR=/home_nfs/bkirk/codes/petsc/petsc-3.4.0 PETSC_ARCH=anselm_intel-13.3 test
+```
+
+
+### Getting Trilinos
+```bash
+mkdir -p /tmp/trilinos_build && cd /tmp/trilinos_build
+export TRILINOS_HOME=/tmp/trilinos-11.2.2-Source
+cmake -DCMAKE_BUILD_TYPE:STRING=RELEASE \
+      -DTPL_ENABLE_MKL:BOOL=ON -DMKL_INCLUDE_DIRS:PATH="$INTEL_PATH/mkl/include" \
+      -DMKL_LIBRARY_DIRS:PATH="$INTEL_PATH/mkl/lib/intel64" -DBLAS_LIBRARY_DIRS:PATH="$INTEL_PATH/mkl/lib/intel64" \
+      -DBLAS_LIBRARY_NAMES:STRING="mkl_intel_lp64;mkl_sequential;mkl_core" \
+      -DLAPACK_LIBRARY_DIRS:PATH="$INTEL_PATH/mkl/lib/intel64" \
+      -DLAPACK_LIBRARY_NAMES:STRING="mkl_intel_lp64;mkl_sequential;mkl_core" \
+      -DTrilinos_ENABLE_OpenMP:BOOL=ON -DTrilinos_ENABLE_TESTS:BOOL=ON -DTrilinos_ENABLE_Tpetra=ON \
+      -DTrilinos_ENABLE_Epetra=ON -DTrilinos_ENABLE_NOX=ON -DTrilinos_ENABLE_AztecOO=ON \
+      -DTrilinos_ENABLE_ML=ON -DTrilinos_ENABLE_ALL_OPTIONAL_PACKAGES:BOOL=ON \
+      -DTrilinos_ENABLE_TESTS:BOOL=ON -DTPL_ENABLE_MPI:BOOL=ON -DMPI_BASE_DIR:PATH=$MPI_ROOT \
+      -DMPI_BIN_DIR:PATH=$MPI_ROOT/bin -DBUILD_SHARED_LIBS:BOOL=ON \
+      -DMPI_EXEC:FILEPATH="$MPI_ROOT/bin/mpiexec"  -DCMAKE_C_COMPILER:FILEPATH="$MPI_ROOT/bin/mpicc" \
+      -DCMAKE_CXX_COMPILER:FILEPATH="$MPI_ROOT/bin/mpicxx" \
+      -DCMAKE_Fortran_COMPILER:FILEPATH="$MPI_ROOT/bin/mpif90" \
+      -DCMAKE_INSTALL_PREFIX:PATH=$TRILINOS_DIR ${TRILINOS_HOME}
+make && make install
+```
+
+### libMesh
+```bash
+./configure --prefix=$HOME/codes/install \
+            --with-tbb=$TBB_DIR \
+            --with-tbb-lib="$TBB_DIR/lib/intel64/gcc4.4 -Wl,-rpath,$TBB_DIR/lib/intel64/gcc4.4"
+```
