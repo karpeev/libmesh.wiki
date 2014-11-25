@@ -1,4 +1,4 @@
-![libMesh](http://libmesh.sourceforge.net/images/libmesh_mesh_small.png)
+![libMesh](http://libmesh.github.io/images/libmesh_mesh_small.png)
 
 The <code>libMesh</code> library provides a framework for the
 numerical simulation of partial differential equations using arbitrary
@@ -18,18 +18,18 @@ An optional interface to <a href="http://www.grycap.upv.es/slepc">SLEPc</a> is a
 provided for solving both standard and generalized eigenvalue problems.
 
 The <code>libMesh</code> library was first created at The
-University of Texas at Austin in the 
-CFDLab in March 2002.  Major 
-contributions have come from developers at the Technische 
+University of Texas at Austin in the
+CFDLab in March 2002.  Major
+contributions have come from developers at the Technische
 Universit&auml;t Hamburg-Harburg
-<a href="http://www.mub.tu-harburg.de">Institute of Modelling and Computation</a>, 
+<a href="http://www.mub.tu-harburg.de">Institute of Modelling and Computation</a>,
 and recent contributions have been made by CFDLab associates at
 <a href="http://pecos.ices.utexas.edu/">the PECOS Center</a> at <a
-href="http://www.utexas.edu/">UT-Austin</a>, 
+href="http://www.utexas.edu/">UT-Austin</a>,
 <a href="https://inlportal.inl.gov/portal/server.pt?open=514&objID=1269&mode=2&featurestory=DA_574924">the
 Computational Frameworks Group</a> at
 <a href="http://www.inl.gov/">Idaho National Laboratory</a>,
-<a href="http://www.nasa.gov/">NASA</a> <a href="http://www.nasa.gov/centers/johnson/home/index.html">Lyndon B. Johnson Space Center</a>, 
+<a href="http://www.nasa.gov/">NASA</a> <a href="http://www.nasa.gov/centers/johnson/home/index.html">Lyndon B. Johnson Space Center</a>,
 and <a href="http://augustine.mit.edu">MIT</a>.
 The <code>libMesh</code> <a href="http://libmesh.sf.net/developers.php">developers</a> welcome contributions
 in the form of patches and bug reports (preferably with a minimal test case that reliably reproduces the error)
