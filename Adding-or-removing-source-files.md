@@ -1,4 +1,4 @@
-When adding or removing .h or .C files in libMesh, you should run the following commands to update Makefiles:
+When adding or removing .h or .C files in libMesh, you should run the following commands:
 
     cd $LIBMESH_SRC
     cd include && ./rebuild_include_HEADERS.sh
