@@ -19,6 +19,8 @@ If new components (i.e., new subdirectories) were added to the source/header dir
 `$LIBMESH_SRC/include/rebuild_libmesh_HEADERS.sh` to add the new header directory to the headers list of directories
 `$LIBMESH_SRC/src/rebuild_libmesh_SOURCES.sh` to add the new source directory to the sources list of directories.
 
+## Files
+To update the list of source and header files, run these commands:
 
     cd $LIBMESH_SRC
     cd include && ./rebuild_include_HEADERS.sh
