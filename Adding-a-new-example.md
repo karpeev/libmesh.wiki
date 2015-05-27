@@ -7,4 +7,4 @@ There are a few "boilerplate" steps required when adding a new example.
 1. Add a line to the `AC_CONFIG_FILES` section of configure.ac for your new example
 1. Run `./bootstrap` at the top level (it is best to use the bundled `autotools` when bootstrapping):
 
-           PATH=`pwd`/contrib/autotools/bin:$PATH ./bootstrap
+PATH=`pwd`/contrib/autotools/bin:$PATH ./bootstrap
