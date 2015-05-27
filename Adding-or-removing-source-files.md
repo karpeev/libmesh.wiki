@@ -30,7 +30,7 @@ To update the list of source and header files, run these commands:
     cd include/libmesh && ./rebuild_makefile.sh
     cd -
     git commit -am"Updating Makefile.am's"
-    ./bootstrap 
+    PATH=`pwd`/contrib/autotools/bin:$PATH ./bootstrap 
     git commit -am"Ran boostrap."
 
 Note that `include/libmesh/rebuild_makefile.sh` uses `/bin/sh`, which might produce undesirable artifacts on some systems (e.g., `-n` in place of newline characters).  If that happens, you might notice a large diff in `Makefile.am` related to `BUILT_SOURCES`.  In that case use 
