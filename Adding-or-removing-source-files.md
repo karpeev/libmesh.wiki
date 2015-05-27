@@ -29,7 +29,7 @@ To update the list of source and header files, run these commands:
     cd .. 
     cd include/libmesh && ./rebuild_makefile.sh
     cd -
-    git commit -am"Updating Makefile.am's"
+    git commit -am"Updating Makefile.am"
     PATH=`pwd`/contrib/autotools/bin:$PATH ./bootstrap 
     git commit -am"Ran boostrap."
 
